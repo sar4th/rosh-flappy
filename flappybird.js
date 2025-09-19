@@ -136,7 +136,16 @@ function placePipes() {
 }
 
 function moveBird(e) {
-  if (e.code == "Space" || e.code == "ArrowUp" || e.code == "KeyX") {
+  // Handle keyboard events
+  if (
+    (e.code &&
+      (e.code == "Space" ||
+        e.code == "ArrowUp" ||
+        e.code == "KeyX" ||
+        e.code == "KeyW")) ||
+    // Handle touch events
+    e.type === "touchstart"
+  ) {
     velocityY = -6;
     jumpSound.currentTime = 0;
     jumpSound.play();
@@ -150,6 +159,9 @@ function moveBird(e) {
     }
   }
 }
+
+// Add touch event listener for mobile
+window.addEventListener("touchstart", moveBird);
 
 function detectCollision(a, b) {
   return (
@@ -183,14 +195,14 @@ function drawBird() {
 
   // Optional border
   context.beginPath();
-  context.arc(
-    bird.x + bird.width / 2,
-    bird.y + bird.height / 2,
-    bird.width / 2,
-    0,
-    Math.PI * 2
-  );
-  context.strokeStyle = "white"; // border color
+  //   context.arc(
+  //     bird.x + bird.width / 2,
+  //     bird.y + bird.height / 2,
+  //     bird.width / 2,
+  //     0,
+  //     Math.PI * 2
+  //   );
+  //   context.strokeStyle = "white"; // border color
   context.lineWidth = 3;
   context.stroke();
 }
